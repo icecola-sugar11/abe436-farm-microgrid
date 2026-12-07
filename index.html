@@ -95,6 +95,8 @@ tr:last-child td { border-bottom: 0; }
 .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .out { border-left: 3px solid var(--field); padding: 4px 0 4px 14px; display: grid; gap: 4px; }
 .out p { color: var(--muted); font-size: 0.92rem; }
+.out p.done { color: var(--fg); }
+.out p.next { font-size: 0.85rem; font-style: italic; }
 
 
 /* Calculations */
@@ -140,7 +142,7 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\
       <span>Haozhe Ding</span><span>Yihang He</span><span>Guanfeng Ge</span>
     </div>
     <nav aria-label="Sections">
-      <a href="#abstract">Abstract</a><a href="#site">Site data</a><a href="#data">Data &amp; calculations</a><a href="#methodology">Methodology</a><a href="#outcomes">Expected outcomes</a>
+      <a href="#abstract">Abstract</a><a href="#site">Site data</a><a href="#data">Data &amp; calculations</a><a href="#methodology">Methodology</a><a href="#outcomes">Results</a>
     </nav>
   </div>
 </header>
@@ -436,15 +438,16 @@ P_{\text{batt}} &= 25\ \text{kWh} \times \$1{,}209/\text{kWh} \approx \$30{,}200
 
 <section id="outcomes">
   <div class="wrap">
-    <p class="label">Deliverables</p>
-    <h2>Expected outcomes</h2>
+    <p class="label">Where the project stands</p>
+    <h2>Results so far and next steps</h2>
+    <p class="prose">Each deliverable below shows what we have already calculated and what the hourly simulation in the next phase will add.</p>
     <div class="outs">
-      <div class="out"><h3>Load profile</h3><p>Hourly and monthly electricity demand for the farm, with the harvest peak.</p></div>
-      <div class="out"><h3>System sizing</h3><p>Recommended PV, wind and battery capacities for the best configuration.</p></div>
-      <div class="out"><h3>Equipment list</h3><p>Specific modules, turbine, inverter and batteries from manufacturer catalogs.</p></div>
-      <div class="out"><h3>Performance</h3><p>Capacity factors, annual energy production and renewable fraction.</p></div>
-      <div class="out"><h3>Economics</h3><p>LCOE, NPV and payback over 25 years, with sensitivity results.</p></div>
-      <div class="out"><h3>Storage savings</h3><p>How much wind–solar complementarity reduces the battery needed.</p></div>
+      <div class="out"><h3>Load profile</h3><p class="done"><b>39.8 MWh/yr</b> total: farm 31.5 + farmhouse 8.3. Harvest peak <b>31.7 kW</b> from the grain dryer, about 362 h in October–November (11.5 MWh).</p><p class="next">Next: spread into an 8,760-hour profile.</p></div>
+      <div class="out"><h3>System sizing</h3><p class="done">PV-only: <b>27.6 kWp</b> (≈69 × 400 W) meets annual demand. One <b>Bergey Excel 15</b> at 30 m covers <b>87%</b> of it. Battery: <b>25 kWh</b>, one day of farmhouse use.</p><p class="next">Next: optimize the PV–wind mix hour by hour.</p></div>
+      <div class="out"><h3>Equipment list</h3><p class="done">Bergey Excel 15 turbine on a 30 m tower; 69 × 400 W modules, fixed, facing south at 34°; 25 kWh lithium iron phosphate (LFP) battery.</p><p class="next">Next: pick module, inverter and battery models from catalogs.</p></div>
+      <div class="out"><h3>Performance</h3><p class="done">PV <b>1,440 kWh/kWp</b>, capacity factor <b>16.4%</b>. Turbine <b>34.5 MWh/yr</b>, capacity factor <b>25.2%</b> (Rayleigh check 35.5 MWh, within 3%).</p><p class="next">Next: hourly renewable fraction from SAM.</p></div>
+      <div class="out"><h3>Economics</h3><p class="done">At 6.25% over 20 years (CRF 0.0890): PV <b>19.4¢/kWh</b>, payback <b>13.8 yr</b>; wind <b>29.7¢/kWh</b>, payback <b>21.0 yr</b>; grid price 15.87¢. Battery ≈ <b>$30,200</b>.</p><p class="next">Next: add O&amp;M, REAP grants, tax credits and sensitivity.</p></div>
+      <div class="out"><h3>Storage savings</h3><p class="done">Monthly data show the complementarity: solar peaks June–August, wind peaks January–April (chart above), so a hybrid needs less storage than PV alone.</p><p class="next">Next: measure the battery saved in the hourly balance.</p></div>
     </div>
   </div>
 </section>
